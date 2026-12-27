@@ -1,0 +1,7 @@
+node_modules
+.next
+.env*
+.data*
+BRIEF.md
+AGENTS.md
+CLAUDE.md

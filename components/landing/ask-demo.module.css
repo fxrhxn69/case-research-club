@@ -1,0 +1,21 @@
+.label { font-size: .875rem; color: #d0d0d0; }
+.questions { display: grid; margin-block: .75rem 1.5rem; }
+.questions button { position: relative; width: 100%; min-height: 56px; padding: .75rem 0; text-align: left; font: 600 1.125rem/1.4 var(--sans); color: #bdbdbd; background: none; border: 0; border-bottom: 1px solid #55565a; cursor: pointer; transition: color .2s, padding .25s cubic-bezier(.2,.7,.2,1); }
+.questions button:hover { color: #fff; }
+.questions button[aria-pressed="true"] { color: #fff; padding-left: 1.25rem; }
+.questions button::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #fff; transform: scaleY(0); transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+.questions button[aria-pressed="true"]::before { transform: none; }
+.paper { background: #fff; color: var(--charcoal); border-radius: 4px; padding: clamp(1.5rem, 4vw, 2.5rem); }
+.answer { min-height: 11rem; font-size: 1.1875rem; line-height: 1.6; font-weight: 500; color: var(--black); }
+.answer span { animation: rise .45s both; transition: color .2s; }
+.answer[data-tracing] span { color: #767676; }
+.answer[data-tracing] span[data-lit] { color: var(--crimson); }
+@keyframes rise { from { opacity: 0; } }
+.sources { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.sources p { font-size: .875rem; font-weight: 600; color: var(--black); }
+.sources ul { display: flex; flex-wrap: wrap; column-gap: 1.75rem; }
+.sources button { min-height: 44px; padding: 0; text-align: left; font: 500 .9375rem/1.4 var(--sans); color: var(--charcoal); background: none; border: 0; text-decoration: underline 2px #b5b5b5; text-underline-offset: 6px; cursor: pointer; }
+.sources button:hover, .sources button[aria-pressed="true"] { color: var(--crimson); text-decoration-color: var(--crimson); }
+.paper :focus-visible { outline-color: var(--crimson); }
+@media (max-width: 480px) { .answer { min-height: 15rem; } }
+@media (prefers-reduced-motion: reduce) { .root * { animation: none !important; transition: none !important; } }

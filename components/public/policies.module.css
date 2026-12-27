@@ -1,0 +1,12 @@
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 2rem clamp(2.5rem, 7vw, 6rem); align-items: start; margin-top: 3rem; }
+.toc { position: sticky; top: 100px; border-top: 2px solid var(--black); }
+.toc a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 500; }
+.toc a:hover { color: var(--crimson); }
+.body { display: grid; gap: 4rem; max-width: 68ch; }
+.body section { scroll-margin-top: 100px; }
+.body h2 { margin-bottom: 1.25rem; }
+.body h3 { margin: 2rem 0 .5rem; font-size: 1.125rem; font-weight: 700; color: var(--black); }
+.body p + p { margin-top: 1rem; }
+.body ul { list-style: disc; padding-left: 1.25rem; display: grid; gap: .5rem; margin-top: .75rem; }
+.body li::marker { color: var(--grey); }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } .toc { position: static; } }

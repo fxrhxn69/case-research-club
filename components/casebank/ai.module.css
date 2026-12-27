@@ -1,0 +1,52 @@
+.ask { display: grid; gap: 1rem; max-width: 800px; }
+.ask textarea { min-height: 6rem; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.starters { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.starters button { min-height: 48px; padding: .6rem 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font: 500 1rem/1.4 var(--sans); color: var(--charcoal); cursor: pointer; }
+.starters button:hover { color: var(--crimson); }
+.answer { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--black); max-width: 800px; display: grid; gap: 1.25rem; }
+.question { font-size: 1.375rem; line-height: 1.35; font-weight: 700; color: var(--black); }
+.body p { margin-top: 1rem; max-width: 65ch; white-space: pre-line; overflow-wrap: anywhere; }
+.body p:first-child { margin-top: 0; }
+.cite { display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.5rem; margin-inline: .15rem; padding-inline: .3rem; border-radius: 4px; background: #ececec; color: var(--black); font-size: .8125rem; font-weight: 700; text-decoration: none; vertical-align: baseline; }
+.cite:hover { background: var(--black); color: #fff; }
+.thinking { display: inline-block; width: 100%; max-width: 12rem; height: 4px; overflow: hidden; background: #ececec; }
+.thinking::after { content: ""; display: block; width: 40%; height: 100%; background: var(--crimson); animation: slide 1.1s ease-in-out infinite alternate; }
+@keyframes slide { to { transform: translateX(150%); } }
+.sources { counter-reset: n; border-top: 1px solid var(--line); }
+.sources li { counter-increment: n; display: grid; grid-template-columns: 2rem 1fr; align-items: center; border-bottom: 1px solid var(--line); scroll-margin-top: 100px; }
+.sources li::before { content: counter(n); font-weight: 700; color: var(--black); }
+.sources li:target { background: #f6f6f6; }
+.sources a { display: block; padding-block: .75rem; font-weight: 600; color: var(--black); text-underline-offset: 4px; }
+.sources a:hover { color: var(--crimson); }
+.history { margin-top: 4rem; max-width: 800px; }
+.history details { border-bottom: 1px solid var(--line); }
+.history details:first-of-type { border-top: 2px solid var(--black); }
+.history summary { padding-block: 1rem; font-weight: 600; color: var(--black); cursor: pointer; }
+.history summary:hover { color: var(--crimson); }
+.history details > div { padding-bottom: 1.5rem; display: grid; gap: 1rem; }
+
+/* Practice */
+.work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 5vw, 4rem); align-items: start; }
+.brief { position: sticky; top: 100px; max-height: calc(100dvh - 130px); overflow-y: auto; padding-right: 1rem; }
+.timer { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding-block: .75rem; border-block: 1px solid var(--line); }
+.timer select { min-height: 44px; padding: 0 .75rem; font: 500 .9375rem var(--sans); border: 1px solid #767676; border-radius: 4px; background: #fff; }
+.clock { font-size: 1.5rem; font-weight: 700; color: var(--black); font-variant-numeric: tabular-nums; min-width: 5.5rem; }
+.clock.low { color: var(--crimson); }
+.scores { display: grid; gap: 1.75rem; border-top: 2px solid var(--black); padding-top: 1.75rem; }
+.score { display: grid; grid-template-columns: 11rem 1fr; gap: .5rem 2rem; }
+.score h3 { margin: 0; font-size: 1.125rem; color: var(--black); }
+.num { font-size: 1rem; color: var(--grey); }
+.num b { font-size: 2rem; line-height: 1.1; color: var(--black); }
+.track { height: 10px; margin-top: .5rem; background: #ececec; }
+.fill { height: 100%; background: var(--black); transform-origin: left; }
+.fill.focus { background: var(--crimson); }
+.score p { margin-top: .75rem; max-width: 60ch; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 5vw, 4rem); }
+.two li { padding-block: .85rem; border-bottom: 1px solid var(--line); }
+.next { padding: clamp(1.5rem, 4vw, 2.25rem); background: var(--charcoal); color: #e6e6e6; border-radius: 4px; }
+.next h2 { color: #fff; font-size: 1.25rem; margin-bottom: .5rem; }
+.next p { font-size: 1.125rem; }
+@media (max-width: 860px) { .work, .two { grid-template-columns: 1fr; } .brief { position: static; max-height: none; padding: 0; } }
+@media (max-width: 560px) { .score { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .thinking::after { animation: none; width: 100%; } }

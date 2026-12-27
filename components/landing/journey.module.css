@@ -1,0 +1,10 @@
+.root { position: relative; padding-left: clamp(1.5rem, 4vw, 2.5rem); }
+.root::before, .line { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--line); }
+.line { background: var(--crimson); transform-origin: top; }
+.root li { display: grid; grid-template-columns: 3.5rem 1fr; padding-block: 1.5rem; }
+.root li:first-of-type { padding-top: 0; }
+.root li:last-child { padding-bottom: 0; }
+.n { font-size: 2.5rem; line-height: 1; font-weight: 700; color: var(--black); }
+.root h3 { margin: 0; font-size: 1.375rem; line-height: 1.35; font-weight: 700; color: var(--black); }
+.root p { margin-top: .375rem; max-width: 52ch; }
+@media (prefers-reduced-motion: reduce) { .line { transform: none !important; } }

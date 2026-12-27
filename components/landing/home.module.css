@@ -1,0 +1,30 @@
+.heroText { padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(2rem, 5vw, 3rem); }
+.hero h1 { font-size: clamp(2.75rem, 11vw, 6rem); line-height: 1.02; letter-spacing: -.035em; }
+.intro { margin-top: 1.75rem; }
+.note { margin-top: .75rem; }
+.committee { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2rem; border-top: 2px solid var(--black); }
+.committee li { border-bottom: 1px solid var(--line); }
+.committee a { display: block; height: 100%; padding-block: 1.5rem; text-decoration: none; transition: padding .25s cubic-bezier(.2,.7,.2,1); }
+.committee a:hover, .committee a:focus-visible { padding-left: .75rem; }
+.committee strong { display: block; font-size: 1.25rem; line-height: 1.35; font-weight: 700; color: var(--black); }
+.committee a:hover strong { color: var(--crimson); }
+.committee span { color: var(--grey); }
+.empty { padding-block: 1.5rem; border-top: 2px solid var(--black); max-width: 60ch; }
+.closing { border-top: 1px solid var(--line); }
+.closingText { padding-block: clamp(3.5rem, 8vw, 5rem) 2.5rem; }
+.closing h2 { font-size: clamp(2.25rem, 7vw, 4.5rem); line-height: 1.05; letter-spacing: -.03em; }
+.closing .lead { margin-top: 1.25rem; }
+.lead { font-size: 1.125rem; line-height: 1.6; color: var(--grey); }
+@media (min-width: 1000px) {
+  .hero > div:last-child { height: clamp(620px, calc(100svh - 77px), 800px); }
+  .heroText { height: 100%; padding-block: clamp(3rem, 11svh, 6.5rem) 0; }
+  .hero h1 { max-width: 9.5em; font-size: clamp(4rem, 6.4vw, 6rem); }
+  .intro { margin: clamp(2rem, 6svh, 3.5rem) 0 0 43%; max-width: 27rem; }
+  .closing > div:last-child { height: 600px; }
+  .closingText { height: 100%; padding-block: 5rem 0; }
+  .closing h2 { max-width: 10em; font-size: clamp(3.25rem, 5vw, 4.5rem); }
+  .closingBody { margin: 1.5rem 0 0 40%; max-width: 30rem; }
+}
+@media (max-width: 760px) { .committee { grid-template-columns: 1fr; } .committee a { padding-block: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .committee a { transition: none; } }
+@media (min-width: 1000px) and (max-width: 1240px) { .closingBody { margin-left: 24%; } }

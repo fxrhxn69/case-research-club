@@ -1,0 +1,8 @@
+.year { display: grid; grid-template-columns: 1fr 3fr; gap: 1rem clamp(2rem, 5vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); background: #fff; }
+.year h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .25rem 2rem; transition: background-color .15s; }
+.row > strong { font-size: 1.125rem; color: var(--black); }
+.row h3 { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.5; color: var(--black); }
+.row p { margin-top: .25rem; }
+.row:hover { background: linear-gradient(90deg, #f5f5f5, #fff); }
+@media (max-width: 760px) { .year, .row { grid-template-columns: minmax(0, 1fr); } }
